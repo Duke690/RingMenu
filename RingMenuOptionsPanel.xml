@@ -1,7 +1,29 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
 ..\FrameXML\UI.xsd">
-	<Frame name="RingMenuOptionsPanel" hidden="true">
+	<Frame name="RingMenuOptionsPanel" hidden="true" parent="UIParent" toplevel="true" movable="true" enableMouse="true" clampedToScreen="true">
+		<Size>
+			<AbsDimension x="800" y="600"/>
+		</Size>
+		<Anchors>
+			<Anchor point="CENTER" relativePoint="CENTER"/>
+		</Anchors>
+		<Scripts>
+			<OnKeyDown>
+				if key == "ESCAPE" then
+					self:Hide()
+				end
+			</OnKeyDown>
+		</Scripts>
 		<Layers>
+            <Layer level="BACKGROUND">
+                <Texture name="$parentBG" file="Interface\Tooltips\UI-Tooltip-Background">
+                    <Anchors>
+                        <Anchor point="TOPLEFT"/>
+                        <Anchor point="BOTTOMRIGHT"/>
+                    </Anchors>
+                    <Color r="0.0" g="0.0" b="0.0" a="0.9"/>
+                </Texture>
+            </Layer>
             <Layer level="ARTWORK">
                 <FontString name="$parentTitle" text="RingMenu" inherits="GameFontNormalLarge" justifyH="LEFT" justifyV="TOP">
                     <Anchors>
@@ -29,6 +51,19 @@
             </Layer>
         </Layers>
 		<Frames>
+			<!-- Close button -->
+			<Button name="$parentCloseButton" inherits="UIPanelCloseButton">
+				<Anchors>
+					<Anchor point="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="-4" y="-4"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>self:GetParent():Hide()</OnClick>
+				</Scripts>
+			</Button>
             <!-- This would be the place for global settings widgets that apply to all rings. -->
             <Frame name="$parentRingDropDown" inherits="UIDropDownMenuTemplate" enableMouse="true">
                 <Anchors>
@@ -54,13 +89,15 @@
             </Frame>
             <Button name="$parentAddRing" inherits="UIPanelButtonTemplate" text="+">
                 <Anchors>
-                    <Size x="15" y="17"/>
                     <Anchor point="LEFT" relativeTo="$parentRingDropDown" relativePoint="RIGHT">
                         <Offset>
                             <AbsDimension x="-8" y="3"/>
                         </Offset>
                     </Anchor>
                 </Anchors>
+                <Size>
+                    <AbsDimension x="15" y="17"/>
+                </Size>
                 <Scripts>
                     <OnClick>
                         RingMenuOptionsPanel_AddRing()
@@ -69,13 +106,15 @@
             </Button>
             <Button name="$parentRemoveRing" inherits="UIPanelButtonTemplate" text="–">
                 <Anchors>
-                    <Size x="15" y="17"/>
                     <Anchor point="LEFT" relativeTo="$parentAddRing" relativePoint="RIGHT">
                         <Offset>
                             <AbsDimension x="4" y="0"/>
                         </Offset>
                     </Anchor>
                 </Anchors>
+                <Size>
+                    <AbsDimension x="15" y="17"/>
+                </Size>
                 <Scripts>
                     <OnClick>
                         RingMenuOptionsPanel_RemoveRing()
@@ -95,12 +134,17 @@
                         </Offset>
                     </Anchor>
                 </Anchors>
-                <Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
-                    <EdgeSize val="16"/>
-                    <TileSize val="16"/>
-                    <Color r="0.0" g="0.0" b="0.0" a="0.5" />
-                    <BackgroundInsets left="3" right="3" top="3" bottom="3"/>
-                </Backdrop>
+                <Layers>
+                    <Layer level="BACKGROUND">
+                        <Texture name="$parentBG" file="Interface\Tooltips\UI-Tooltip-Background">
+                            <Anchors>
+                                <Anchor point="TOPLEFT"/>
+                                <Anchor point="BOTTOMRIGHT"/>
+                            </Anchors>
+                            <Color r="0.0" g="0.0" b="0.0" a="0.8"/>
+                        </Texture>
+                    </Layer>
+                </Layers>
                 <Frames>
                     <!-- These widgets will be generated automatically on the LUA side. -->
                 </Frames>
